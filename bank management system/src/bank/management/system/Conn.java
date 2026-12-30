@@ -8,7 +8,10 @@ public class Conn {
     Statement s;
     public Conn(){
         try{
-            c = DriverManager.getConnection("jdbc:mysql:///atmmanagementsystem", "root", "sstt1692003@Yousha.com");
+            c = DriverManager.getConnection(
+        "jdbc:mysql:///atmmanagementsystem",
+        System.getenv().getOrDefault("DB_USER", "root"),
+        System.getenv("DB_PASSWORD"));
             s = c.createStatement();
         }
         catch(Exception e){
